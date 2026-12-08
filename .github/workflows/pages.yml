@@ -54,16 +54,13 @@ jobs:
       - name: Run mobile & desktop WebGL2 smoke test
         run: PLAYTEST_ARTIFACTS="$RUNNER_TEMP/halcyon-playtest" python tests/playtest.py
 
-  deploy:
+  package:
     needs: validate
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     permissions:
       contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     runs-on: ubuntu-latest
 
@@ -89,6 +86,22 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist/client
+
+  deploy:
+    needs: package
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Wait for artifact index
+        run: sleep 5
 
       - name: Deploy to GitHub Pages
         id: deployment
