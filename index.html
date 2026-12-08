@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1f2d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Halcyon Drift — Infinite serene POV 3D open-world nature exploration. Walk, swim, dive, and soar at any velocity." />
+  <title>Halcyon Drift — Infinite Serene Open World</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="world-canvas" aria-label="Halcyon Drift 3D World"></canvas>
+
+    <!-- Multi-touch playfield surface (left: floating stick, right: smooth look) -->
+    <div id="touch-surface" aria-hidden="true"></div>
+
+    <!-- Floating virtual thumbstick rendered at touch origin -->
+    <div id="joystick-ring" class="joystick-ring hidden" aria-hidden="true">
+      <div id="joystick-knob" class="joystick-knob"></div>
+    </div>
+
+    <!-- Top minimal Zen HUD -->
+    <header id="hud-top" class="hud-top">
+      <div class="hud-pill telemetry-pill" id="telemetry-pill">
+        <span class="mode-dot" id="mode-dot"></span>
+        <span class="mode-label" id="hud-mode">WALK</span>
+        <span class="sep">·</span>
+        <span id="hud-speed">0 km/h</span>
+        <span class="sep">·</span>
+        <span id="hud-alt">12 m</span>
+        <span class="sep hide-narrow">·</span>
+        <span class="biome-label hide-narrow" id="hud-biome">Luminous Shore</span>
+        <span class="sep">·</span>
+        <span class="echo-label" id="hud-echoes" title="Resonance Echoes Discovered">✦ 0</span>
+      </div>
+
+      <div class="hud-actions" id="hud-actions">
+        <button id="btn-new-world" class="icon-pill" type="button" title="Generate New Random World (R)" aria-label="New World">
+          <span class="pill-glyph">✧</span>
+          <span class="pill-text">New World</span>
+        </button>
+        <button id="btn-time" class="icon-pill" type="button" title="Cycle Sky Mood" aria-label="Cycle Time of Day">
+          <span class="pill-glyph">☀</span>
+          <span class="pill-text" id="hud-sky-label">Daylight</span>
+        </button>
+        <button id="btn-gyro" class="icon-pill" type="button" title="Toggle Tilt Gyro Look" aria-label="Toggle Gyro">
+          <span class="pill-glyph">◎</span>
+        </button>
+        <button id="btn-audio" class="icon-pill" type="button" title="Toggle Soundscape" aria-label="Toggle Audio">
+          <span class="pill-glyph" id="audio-glyph">♫</span>
+        </button>
+        <button id="btn-zen" class="icon-pill" type="button" title="Zen Mode (Hide HUD)" aria-label="Toggle Zen HUD">
+          <span class="pill-glyph">◌</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Zen Restore button (visible only when HUD is hidden) -->
+    <button id="btn-zen-restore" class="zen-restore hidden" type="button" aria-label="Show Controls">◌</button>
+
+    <!-- Poetic discovery / milestone whisper -->
+    <div id="whisper-banner" class="whisper-banner" aria-live="polite"></div>
+
+    <!-- Right-edge tactile Velocity Ribbon -->
+    <aside id="velocity-control" class="velocity-control" aria-label="Velocity Control">
+      <div class="velocity-readout" id="velocity-band">GLIDE</div>
+      <div id="speed-ribbon" class="speed-ribbon" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28" aria-label="Velocity Slider">
+        <div id="speed-fill" class="speed-fill"></div>
+        <div id="speed-thumb" class="speed-thumb"></div>
+      </div>
+    </aside>
+
+    <!-- Bottom-right simple Ascend / Dive action pills -->
+    <div id="action-pills" class="action-pills">
+      <button id="btn-dive" class="action-pill" type="button" aria-label="Dive or Descend">
+        <span class="action-arrow">↓</span>
+        <span class="action-label" id="label-dive">DIVE</span>
+      </button>
+      <button id="btn-ascend" class="action-pill action-pill-primary" type="button" aria-label="Ascend or Fly">
+        <span class="action-arrow">↑</span>
+        <span class="action-label" id="label-ascend">FLY</span>
+      </button>
+    </div>
+
+    <!-- Luminous Welcome Veil over live rendered 3D horizon -->
+    <section id="welcome-veil" class="welcome-veil" aria-label="Welcome">
+      <div class="welcome-card">
+        <p class="seed-tag" id="welcome-seed">HALCYON-4829 · ALPINE FJORDS</p>
+        <h1>Halcyon Drift</h1>
+        <p class="welcome-sub">
+          Infinite living nature. Walk coastal meadows, dive crystal reefs, or surf stratospheric winds at any velocity.
+        </p>
+
+        <div class="gesture-guide">
+          <div class="guide-item">
+            <strong>Left Thumb</strong>
+            <span>Glide &amp; Stride</span>
+          </div>
+          <div class="guide-item">
+            <strong>Right Thumb</strong>
+            <span>Look &amp; Bank</span>
+          </div>
+          <div class="guide-item">
+            <strong>Edge Ribbon</strong>
+            <span>Stroll → Mach 2</span>
+          </div>
+        </div>
+
+        <div class="welcome-buttons">
+          <button id="btn-enter" class="btn-primary" type="button">Enter World</button>
+          <button id="btn-reroll" class="btn-secondary" type="button">New Random World</button>
+          <button id="btn-install" class="btn-secondary hidden" type="button">Install Android App</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "halcyon-drift",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Infinite serene POV 3D open-world exploration with real-world walking, swimming, and aerodynamic flight physics.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test": "node --test tests/engine.test.js",
+    "physics:stress": "node scripts/physics-stress.mjs --seed 1337 --cases 5000"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
